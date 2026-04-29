@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:new_app/UsersPage.dart';
 import 'package:new_app/profil.dart';
 import 'package:new_app/User.dart';
 
@@ -70,6 +71,7 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
       );
       return;
     }
+
     DateTime? dateNaiss;
     List<String> parts = _dateController.text.split("/");
 
@@ -106,10 +108,9 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
           label: 'Voir profil',
           onPressed: () {
             Navigator.push(
-              context, 
-              MaterialPageRoute(
-                builder: (context) => ProfilePage(user: _user )
-                ));
+              context,
+              MaterialPageRoute(builder: (context) => ProfilePage(user: _user)),
+            );
           },
         ),
       ),
@@ -122,10 +123,8 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-              
+              color:Color.fromARGB(255, 209, 140, 165),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,8 +166,8 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ProfilePage(user: _user)
-                  ),
+                  builder: (context) => ProfilePage(user: _user),
+                ),
               );
             },
           ),
@@ -199,6 +198,19 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
               Navigator.pop(context);
             },
           ),
+          Divider(),
+
+          ListTile(
+            leading: Icon(Icons.person_2_outlined),
+            title: Text("page des utilisateurs"),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Userspage()),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -209,10 +221,9 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Formulaire"),
-        backgroundColor: const Color.fromARGB(255, 210, 125, 176),
+        backgroundColor: Color.fromARGB(255, 209, 140, 165),
       ),
-      drawer: _buildDrawer(context), // Ajout du drawer ici
-      // ... le reste du code body
+      drawer: _buildDrawer(context),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.0),
         child: Column(
@@ -349,10 +360,10 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
                 prefixIcon: Icon(Icons.flag),
                 border: OutlineInputBorder(),
               ),
-              items: _villes.map((String _villes) {
+              items: _villes.map((String villes) {
                 return DropdownMenuItem<String>(
-                  value: _villes,
-                  child: Text(_villes),
+                  value: villes,
+                  child: Text(villes),
                 );
               }).toList(),
               onChanged: (String? newValue) {
@@ -373,7 +384,7 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
                 icon: const Icon(Icons.add),
                 label: const Text('Ajouter', style: TextStyle(fontSize: 18)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 216, 128, 163),
+                  backgroundColor: Color.fromARGB(255, 209, 140, 165),
                   foregroundColor: Colors.white,
                 ),
               ),

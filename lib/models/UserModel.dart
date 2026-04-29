@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'Address.dart';
 import 'Company.dart';
 
@@ -32,6 +34,36 @@ class UserModel {
       phone: json['phone'],
       website: json['website'],
       company: Company.fromJson(json['company']),
+    );
+  }
+
+  //obejet ---> sqLite :
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'username': username,
+      'email': email,
+      'address': jsonEncode(address.toMap()),
+      'phone': phone,
+      'website': website,
+      'company': jsonEncode(company.toMap()),
+    };
+  }
+
+  //sqlite ---> objet :
+
+  factory UserModel.fromMap(Map<String, dynamic> map) {
+    return UserModel(
+      id: map['id'],
+      name: map['name'],
+      username: map['username'],
+      email: map['email'],
+      address: Address.fromMap(jsonDecode(map['address'] as String)),
+      phone: map['phone'],
+      website: map['website'],
+      company: Company.fromMap(jsonDecode(map['company'])),
     );
   }
 }

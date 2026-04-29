@@ -11,4 +11,19 @@ class Company {
       bs: json['bs'],
     );
   }
+
+  //objet ---> SqLite :
+  Map<String, dynamic> toMap() {
+    return {'name': name, 'catchPhrase': catchPhrase, 'bs': bs};
+  }
+
+
+  //Sqlite ---> objet :
+  factory Company.fromMap(Map<String, dynamic> map) {
+    return Company(
+      name: map['name'], 
+      catchPhrase: map['catchPhrase'], 
+      bs: map['bs']
+      );
+  }
 }
